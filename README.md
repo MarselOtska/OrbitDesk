@@ -58,3 +58,7 @@ npm test        # runs against the build, needs Google Chrome
 Build the Android companion with JDK 17 and Android SDK 35: `cd android && ./gradlew assembleDebug`.
 
 The visual system is described in [DESIGN.md](DESIGN.md). Photography, icon, font and library credits are in [licenses.txt](public/licenses.txt).
+
+## Licence
+
+Copyright (c) 2026 MarselOtska. All rights reserved. The source is public for viewing only: copying, modifying, redistributing or reusing it needs written permission. See [LICENSE](LICENSE). Third-party material keeps its own licences.
