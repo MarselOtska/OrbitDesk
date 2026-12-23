@@ -1,0 +1,287 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #fff;
+  font: 15px system-ui;
+  background: #1a1730;
+  overflow: hidden;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+header,
+footer,
+.row,
+nav,
+button,
+b,
+h2,
+header div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header,
+footer {
+  position: fixed;
+  left: 4%;
+  right: 4%;
+  justify-content: space-between;
+  z-index: 100;
+}
+header {
+  top: 4vh;
+}
+footer {
+  bottom: 4vh;
+}
+b {
+  font-size: 24px;
+  letter-spacing: -1px;
+}
+button,
+nav,
+section {
+  background: #23193366;
+  backdrop-filter: blur(28px);
+  border: 1px solid #ffffff47;
+  box-shadow:
+    inset 0 1px #ffffff18,
+    0 12px 45px #130e2420;
+  border-radius: 32px;
+}
+button {
+  color: white;
+  cursor: pointer;
+  padding: 12px 16px;
+  font: inherit;
+}
+button:hover,
+button[aria-pressed="true"] {
+  background: #ffffff30;
+}
+button img,
+h2 img {
+  width: 19px;
+}
+nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px;
+  gap: 6px;
+}
+nav button {
+  padding: 14px;
+  border: none;
+  border-radius: 24px;
+}
+nav img {
+  width: 24px;
+}
+footer span,
+small {
+  font-size: 13px;
+  color: #ffffffcb;
+}
+section {
+  position: absolute;
+  padding: 0 25px 24px;
+  transform: scale(var(--scale, 1));
+  width: clamp(290px, 26vw, 450px);
+  box-shadow:
+    inset 0 1px #ffffff30,
+    0 30px 70px #240e3538;
+}
+#clock {
+  left: 10%;
+  top: 23%;
+}
+#memo {
+  right: 9%;
+  top: 29%;
+}
+#audio {
+  left: 27%;
+  top: 58%;
+}
+h2 {
+  font-size: 15px;
+  font-weight: 500;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  margin: 0;
+  padding: 16px 0;
+  border-bottom: 1px solid #ffffff24;
+}
+h2 button {
+  margin-left: auto;
+  background: none;
+  padding: 5px;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+h2 button + button {
+  margin: 0;
+}
+time {
+  font-size: clamp(65px, 6.6vw, 120px);
+  font-weight: 300;
+  letter-spacing: -0.08em;
+  line-height: 1.3;
+}
+p {
+  margin: 0;
+  color: #fff1df;
+}
+textarea {
+  display: block;
+  color: white;
+  background: none;
+  border: none;
+  resize: none;
+  width: 100%;
+  height: 175px;
+  font: 21px/1.5 system-ui;
+  padding: 20px 0;
+}
+textarea::placeholder {
+  color: #ffffffad;
+}
+:is(#wave, .wave) {
+  height: 86px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+i {
+  flex: 1;
+  background: #ffd0aa;
+  border-radius: 10px;
+}
+.playing i {
+  animation: pulse 1.5s infinite alternate;
+}
+@keyframes pulse {
+  to {
+    transform: scaleY(0.25);
+  }
+}
+:is(#play, .play) {
+  background: #ffdfbd;
+  color: #281b37;
+  font-weight: 600;
+  white-space: nowrap;
+}
+input {
+  width: 46%;
+  accent-color: #ffdfbd;
+}
+.row {
+  justify-content: space-between;
+}
+[hidden] {
+  display: none !important;
+}
+#return {
+  position: fixed;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  z-index: 200;
+}
+.split header,
+.split footer,
+.split main {
+  display: none;
+}
+.eye {
+  position: fixed;
+  top: 0;
+  width: 50vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+.eye > div {
+  position: absolute;
+  inset: 0;
+  background: center/cover;
+}
+.eye section {
+  position: absolute;
+  transform-origin: top left;
+  pointer-events: none;
+}
+.eye:last-of-type {
+  right: 0;
+}
+@media (max-width: 900px), (max-height: 650px) {
+  body {
+    overflow: auto;
+  }
+  header,
+  footer {
+    position: relative;
+    inset: auto;
+    margin: 20px 4%;
+  }
+  header div {
+    gap: 4px;
+  }
+  b {
+    font-size: 18px;
+    gap: 5px;
+  }
+  button {
+    font-size: 13px;
+    padding: 10px;
+  }
+  #reset,
+  footer span {
+    display: none;
+  }
+  main {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    margin: 40px 0 120px;
+  }
+  main section {
+    position: relative;
+    inset: auto !important;
+    width: min(92vw, 450px);
+  }
+  h2 {
+    touch-action: auto;
+    cursor: default;
+  }
+  footer {
+    position: fixed;
+    bottom: 0;
+  }
+  nav {
+    position: static;
+    transform: none;
+    padding: 5px;
+  }
+  nav button {
+    padding: 10px;
+  }
+  textarea {
+    height: 145px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playing i {
+    animation: none;
+  }
+}

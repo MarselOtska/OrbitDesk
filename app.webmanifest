@@ -1,0 +1,9 @@
+{
+  "name": "OrbitDesk",
+  "short_name": "OrbitDesk",
+  "display": "standalone",
+  "start_url": "./",
+  "background_color": "#201932",
+  "theme_color": "#201932",
+  "icons": [{ "src": "mark.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>OrbitDesk</title
+  ><meta name="theme-color" content="#201932" /><link
+    rel="manifest"
+    href="app.webmanifest"
+  /><link rel="stylesheet" href="desk.css" />
+  <body>
+    <canvas aria-hidden="true"></canvas>
+    <header>
+      <b><img src="mark.svg" width="38" alt="" /> OrbitDesk</b>
+      <div>
+        <button id="reset" title="Reset layout">
+          <img src="icons/rotate-ccw.svg" alt="Reset layout" /></button
+        ><button id="split">
+          <img src="icons/glasses.svg" alt="" />Headset view
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="clock">
+        <h2><img src="icons/clock-3.svg" alt="" />Local time</h2>
+        <time></time>
+        <p id="date"></p>
+      </section>
+      <section id="memo">
+        <h2><img src="icons/notebook-pen.svg" alt="" />Field notes</h2>
+        <textarea
+          aria-label="Field notes"
+          placeholder="What’s on your mind?"
+        ></textarea
+        ><small id="saved">Saved on this device</small>
+      </section>
+      <section id="audio">
+        <h2><img src="icons/audio-lines.svg" alt="" />Soundscape</h2>
+        <div id="wave"></div>
+        <div class="row">
+          <button id="play">Play drift</button
+          ><input
+            type="range"
+            min="0"
+            max="100"
+            value="28"
+            aria-label="Volume"
+          />
+        </div>
+      </section>
+    </main>
+    <footer>
+      <button id="scene"><img src="icons/sun.svg" alt="" />Amber dusk</button>
+      <nav aria-label="Windows"></nav>
+      <span>Drag a title to move · Scroll to resize</span>
+    </footer>
+    <button hidden id="return">Exit headset view</button>
+    <script src="sky.js"></script>
+    <script src="desk.js"></script>
+  </body>
+</html>
