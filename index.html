@@ -1,61 +1,79 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><title>OrbitDesk</title
-  ><meta name="theme-color" content="#201932" /><link
-    rel="manifest"
-    href="app.webmanifest"
-  /><link rel="stylesheet" href="desk.css" />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>OrbitDesk · Spatial workspace</title>
+    <meta
+      name="description"
+      content="A spatial workspace in the browser. Arrange notes, a focus timer, generative music and 3D models inside a landscape, then bring them into your room with AR."
+    />
+    <meta name="theme-color" content="#111729" />
+    <link rel="canonical" href="https://marselotska.github.io/OrbitDesk/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="OrbitDesk" />
+    <meta
+      property="og:description"
+      content="A spatial workspace in the browser: six landscapes, seven apps, hand tracking and AR."
+    />
+    <meta property="og:url" content="https://marselotska.github.io/OrbitDesk/" />
+    <meta property="og:image" content="https://marselotska.github.io/OrbitDesk/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./app.webmanifest" />
+  </head>
   <body>
-    <canvas aria-hidden="true"></canvas>
+    <video id="feed" autoplay playsinline muted></video>
+    <canvas id="sky" aria-label="Landscape. Drag to look around." role="img"></canvas>
+    <div id="shade"></div>
     <header>
-      <b><img src="mark.svg" width="38" alt="" /> OrbitDesk</b>
-      <div>
-        <button id="reset" title="Reset layout">
-          <img src="icons/rotate-ccw.svg" alt="Reset layout" /></button
-        ><button id="split">
-          <img src="icons/glasses.svg" alt="" />Headset view
-        </button>
-      </div>
+      <h1><img src="./mark.svg" alt="" />OrbitDesk</h1>
+      <div id="actions"></div>
     </header>
-    <main>
-      <section id="clock">
-        <h2><img src="icons/clock-3.svg" alt="" />Local time</h2>
-        <time></time>
-        <p id="date"></p>
-      </section>
-      <section id="memo">
-        <h2><img src="icons/notebook-pen.svg" alt="" />Field notes</h2>
-        <textarea
-          aria-label="Field notes"
-          placeholder="What’s on your mind?"
-        ></textarea
-        ><small id="saved">Saved on this device</small>
-      </section>
-      <section id="audio">
-        <h2><img src="icons/audio-lines.svg" alt="" />Soundscape</h2>
-        <div id="wave"></div>
-        <div class="row">
-          <button id="play">Play drift</button
-          ><input
-            type="range"
-            min="0"
-            max="100"
-            value="28"
-            aria-label="Volume"
-          />
-        </div>
-      </section>
-    </main>
+    <div id="clock">
+      <time></time>
+      <div id="date"></div>
+    </div>
+    <main></main>
     <footer>
-      <button id="scene"><img src="icons/sun.svg" alt="" />Amber dusk</button>
-      <nav aria-label="Windows"></nav>
-      <span>Drag a title to move · Scroll to resize</span>
+      <button type="button" id="scene" title="Change environment"></button>
+      <nav aria-label="Applications"></nav>
+      <button
+        type="button"
+        id="sound"
+        title="Environment sound"
+        aria-label="Environment sound"
+        aria-pressed="false"
+      ></button>
     </footer>
-    <button hidden id="return">Exit headset view</button>
-    <script src="sky.js"></script>
-    <script src="desk.js"></script>
+    <p id="hint" hidden>Use the arrow keys to move this window, with Shift to change its depth.</p>
+    <dialog id="modal" aria-labelledby="title">
+      <div class="heading">
+        <h2 id="title"></h2>
+        <button type="button" id="close" aria-label="Close"></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <dialog id="palette" aria-label="Command menu">
+      <input
+        id="query"
+        placeholder="Open an app, change the view…"
+        aria-label="Search commands"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="results"
+        autocomplete="off"
+        spellcheck="false"
+        autofocus
+      />
+      <ul id="results" role="listbox" aria-label="Commands"></ul>
+      <p id="nothing" hidden>No matching command.</p>
+    </dialog>
+    <output hidden id="stats"></output>
+    <div role="status" id="toast"></div>
+    <div id="finger" hidden></div>
+    <noscript>OrbitDesk needs JavaScript to draw the workspace.</noscript>
+    <script type="module" src="./src/main.ts"></script>
   </body>
 </html>
